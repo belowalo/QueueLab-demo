@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'">
+<title>QueueLab · Synthetic interview walkthrough</title>
+<style>
+body{font:1rem/1.6 system-ui,sans-serif;background:#f5f7f2;color:#17362d;margin:auto;width:min(100% - 2rem,44rem);padding-block:1rem 3rem}
+h1,h2,h3{line-height:1.2;letter-spacing:-.025em}
+h1{font-size:clamp(2rem,6vw,3.1rem)}
+h2{border-top:1px solid #a1bbae;padding-top:1rem}
+h3{margin-top:0}
+a{display:inline-block;padding:.6rem .85rem;color:#fff;background:#1e503e;border-radius:.5rem;font-weight:700}
+a:focus-visible{outline:3px solid #633896;outline-offset:3px}
+article{margin:1rem 0;padding:1rem;background:#fff;border:1px solid #c0d6c7;border-radius:.8rem}
+article p{margin-bottom:0}
+b{color:#55378b}
+@media print{a{display:none}article{break-inside:avoid}}
+</style></head><body><main>
+<a href="index.html">Open the five-study demo</a>
+<p><strong>Generated exercise only.</strong> Every order and forecast is invented.
+Choose each question in sequence. The sliders change probabilities directly.
+Use Restore example before moving on. Inspect all invented inputs to see the paired rows.</p>
+<h1>Five questions about displayed depth · interview notes</h1>
+<h2>Four-minute script</h2>
+<p><strong>0:00–0:40 · Define the label.</strong> “A displayed bid starts with 100 shares at 100.00 PLN. I keep that price fixed for 30 seconds, excluding messages exactly at each cutoff. Move the end volume from 50 to 51. At 50 the label is one, and at 51 it is zero. Replacing the best quote with 100.01 PLN would measure a different level. If the feed resets, the comparison becomes unknown.” Toggle the reset and show the paired coverage, then restore.</p>
+<p><strong>0:40–1:20 · Information loss.</strong> “Both invented queues contain three orders and 100 shares. Their largest shares are 45% and 80%. The benchmark sees counts and depth. The expanded logistic view also receives concentration and age. With label one, the first probability of 0.40 incurs 0.36 loss and 0.70 incurs 0.09. Day B favors the other arm. I average each date once.” Move the right probability to zero and read the sign reversal.</p>
+<p><strong>1:20–1:55 · Fragility.</strong> “The comparator begins at the training prevalence. Both pipelines get their own source-period calibration intercept. Change the left forecast to 100% and inspect its four entries. They all move together. A constant forecast cannot rank observations, although an intercept can correct its average level. I would also examine reliability, false alarms and coverage.”</p>
+<p><strong>1:55–2:30 · Feed delay.</strong> “A message emitted 60 milliseconds before a decision misses the cutoff when delayed by 100 milliseconds. Keep the original label and shift both the decision and flow lookback observations. Positive delayed-minus-clean loss means harm.” Mark the delayed prefix unavailable. “The paired comparison now uses three keys. We lost coverage. Substituting a clean value would hide that cost.”</p>
+<p><strong>2:30–3:10 · Masked learning.</strong> “With 5% labels, the two encoders get matched compute and identical labeled examples. One reconstructs hidden blocks using earlier training data. The other spends the whole budget on supervision.” Select seed 83 and edit its masked forecast. “I score each trained pair first and average the three differences inside a date. Averaging probabilities first would answer an ensemble question.”</p>
+<p><strong>3:10–4:00 · Transfer and limits.</strong> “PEKAO alone and the four-stock pool face identical target keys. The held instrument supplies scoring prefixes only. For an 80-unit training budget, each stock in the pool gets 20 units regardless of its row count. Within each stock, dates share that mass equally. The matched-size control checks how much extra sample size matters. In this exercise the forecasts were chosen by hand. Real evidence would require adequate dates, common observations, source-only estimates, and a controlled scoring pass.”</p>
+<h2>Score card and follow-up questions</h2>
+<p>Left loss minus right loss is positive when the right arm has lower mean squared probability error. The first three observations are on date A and one is on date B. Their starting labels are 1, 0, 1 and 0. Give A1, A2 and A3 weights of 1/6 each and B1 weight 1/2. Retain this equal-date rule after excluding A1 by dividing each remaining Day A key&#x27;s share equally. The display rounds after aggregation.</p>
+<article><h3>1 · Does order detail help beyond counts?</h3><b>Fictional difference +0.01792</b><p>A is 0.18667 minus 0.08083. B is 0.09 minus 0.16. Equal-date gain is 0.0179167. At 51 shares A1 changes label and the gain becomes −0.08208.</p></article>
+<article><h3>2 · What does calibration do to the constant?</h3><b>Fictional difference +0.12000</b><p>With both labels present and an unrestricted intercept, a weighted constant optimizes to the weighted calibration rate. The raw training rate stays a separate control.</p></article>
+<article><h3>3 · What if the delayed prefix is missing?</h3><b>Fictional difference +0.10917</b><p>The left arm is delayed. Excluding A1 from both arms gives 0.07375 on three keys. The label is still observed, unlike a reset. Coverage changes the comparison.</p></article>
+<article><h3>4 · Why pair seeds within date?</h3><b>Fictional difference +0.06153</b><p>Shared dates make the seeds dependent. Mean squared loss of a mean probability generally differs from the mean loss of three estimates. Only the paired 5% comparison carries the registered secondary test.</p></article>
+<article><h3>5 · Does more data explain transfer?</h3><b>Fictional difference +0.04208</b><p>Compare a date-and-side size-matched four-source subset using the full pool&#x27;s regularization and its own source preprocessing and calibration. Sample composition and calibration support can still differ.</p></article>
+<p><strong>What would change the conclusion?</strong> The first study has its own proposed 95% date-block interval and a ±0.002 practical margin. The four secondary contrasts receive 98.75% two-sided intervals each. A negative estimate remains reportable. The two-date examples illustrate weighting only. They cannot support these intervals or imply executable liquidity, cancellation intent or returns. Scheduled hours alone leave exchange phase and feed continuity provisional.</p>
+<a href="index.html">Return to the fictional exercise</a>
+</main></body></html>

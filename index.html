@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>QueueLab · Five questions about displayed depth</title>
+  <style>
+    * {box-sizing:border-box}
+    body {margin:0;background:#f6f5ef;color:#172d26;font:1rem/1.52 system-ui,sans-serif}
+    main,header>div,footer {width:min(69rem,100% - 2rem);margin:auto}
+    header {background:#15342b;color:#fff;padding:1.5rem 0;border-bottom:4px solid #b4e2ae}
+    h1,h2,h3,p {margin:0}
+    h1 {font-size:clamp(2rem,5vw,3.8rem);line-height:1.07;letter-spacing:-.045em;margin:.5rem 0}
+    h2 {font-size:1.45rem;line-height:1.2;letter-spacing:-.02em}
+    h3 {font-size:1.05rem}
+    .tag {font:700 .82rem/1.4 monospace;letter-spacing:.035em;text-transform:uppercase;color:#cdf4c9}
+    header p {max-width:68ch;color:#e3f0e8}
+    .intro,.grid {display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin:1rem 0}
+    section,article {min-width:0;border:1px solid #c6d5ca;background:#fff;border-radius:.95rem;padding:clamp(.85rem,2vw,1.3rem)}
+    .intro {grid-template-columns:1.3fr 1fr;background:#e5f0e6}
+    .select {display:flex;flex-wrap:wrap;gap:.4rem;padding:0;border:0;margin:.4rem 0 .8rem}
+    legend {font-weight:700;margin-bottom:.42rem}
+    .select label {position:relative;display:flex;cursor:pointer;flex:auto}
+    .select input {position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+    .select span,button {display:flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem .75rem;border-radius:.6rem;border:1px solid #b1c4b6;font:inherit;font-weight:700;background:#fff;color:#1e533e;cursor:pointer;width:100%}
+    .select input:checked+span {color:white;background:#205440;border-color:#205440}
+    :is(button,input,summary,a):focus-visible,.select input:focus-visible+span {outline:3px solid #7137a7;outline-offset:3px}
+    button:hover {background:#d7ebdd}
+    .slider {display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;margin-top:.75rem;font-weight:650}
+    input[type=range] {display:block;width:100%;height:2rem;margin:0;accent-color:#216344}
+    .check {display:flex;align-items:center;gap:.55rem;min-height:44px;cursor:pointer}
+    input[type=checkbox] {width:1.2rem;height:1.2rem;accent-color:#216344;flex:none}
+    output,td {font-variant-numeric:tabular-nums}
+    .minor,footer {font-size:.88rem;color:#466056}
+    p+p,h2+p,h3+p {margin-top:.52rem}
+    .question {margin-bottom:.75rem}
+    .rule {background:#f0ebfb;color:#3c2765;border-radius:.5rem;padding:.7rem;margin:.75rem 0}
+    .total {background:#163a30;color:#fff;border-radius:.65rem;padding:1rem;margin:.75rem 0}
+    .total output {font:700 2rem/1.3 ui-monospace,monospace;display:block}
+    .total p {color:#d3eddb}
+    .controls {display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.65rem}
+    .controls button {width:auto}
+    .compact {display:none}
+    #seed {font:inherit;min-height:44px;padding:.3rem .6rem;margin-left:.35rem;color:#163a30;background:#fff;border:1px solid #8ba696;border-radius:.45rem}
+    select:focus-visible {outline:3px solid #7137a7;outline-offset:3px}
+    @media(max-width:46rem){.compact {display:block;padding:.6rem .7rem;background:#e5f0e6;border-radius:.5rem;margin-top:.5rem;font-weight:650}}
+    table {width:100%;border-collapse:collapse;table-layout:fixed;margin:.7rem 0}
+    caption {font-weight:700;text-align:left;margin-bottom:.3rem}
+    th,td {text-align:right;padding:.45rem .2rem;border-bottom:1px solid #d1dfd4;overflow-wrap:anywhere}
+    th:first-child,td:first-child {text-align:left}
+    thead {background:#eaf1eb}
+    summary {cursor:pointer;padding:.55rem 0;font-weight:700;color:#205440}
+    .guide {border-top:1px solid #bacdc1;padding-top:1rem;margin-top:1.1rem}
+    footer {padding:1rem 0 1.5rem}
+    [hidden] {display:none!important}
+    @media(max-width:46rem){.grid,.intro {grid-template-columns:1fr}.select span {font-size:.9rem}td,th {font-size:.86rem}main,header>div,footer {width:calc(100% - 1.4rem)}}
+    @media(forced-colors:active){.select input:checked+span {border:3px double Highlight}}
+  </style>
+  <script defer src="example.js"></script>
+</head>
+<body>
+  <header><div>
+    <div class="tag">QueueLab · Fictional inputs only</div>
+    <h1>Five questions about displayed depth</h1>
+      <p><a style="display:inline-block;color:#cbf2ce;padding:.6rem 0;font-weight:700" href="walkthrough.html">Four-minute walkthrough and answers</a></p>
+    <p>Explore a 30-second forecast using invented orders, probabilities and outcomes. The arithmetic changes as you adjust the example. No model runs here.</p>
+  </div></header>
+  <main>
+    <noscript>Enable local JavaScript for the scoring controls.</noscript>
+    <section class="intro" aria-labelledby="anchor">
+      <div>
+        <h2 id="anchor">Keep the starting price fixed</h2>
+        <p>A fictitious bid at 100.00 PLN starts with 100 displayed shares. At 30 seconds, 50 or fewer at that same price counts as depth loss. Use messages strictly before each cutoff.</p>
+        <p class="minor">A new bid at 100.01 PLN can improve the quote while the original price loses depth. Disappearing shares alone cannot identify a fill or a cancellation.</p>
+      </div>
+      <div>
+        <label class="slider" for="quantity">End shares at 100.00 PLN <output id="quantityValue"></output></label>
+        <input id="quantity" type="range" min="0" max="120" step="1" value="40">
+        <label class="check"><input id="reset" type="checkbox">Feed reset inside the 30 seconds</label>
+        <p id="label" role="status"></p>
+      </div>
+    </section>
+    <fieldset class="select">
+      <legend>Choose a research question</legend>
+      <label><input type="radio" name="study" value="1" checked><span>1 · Order detail</span></label>
+      <label><input type="radio" name="study" value="2"><span>2 · Fragility</span></label>
+      <label><input type="radio" name="study" value="3"><span>3 · Feed delay</span></label>
+      <label><input type="radio" name="study" value="4"><span>4 · Masked learning</span></label>
+      <label><input type="radio" name="study" value="5"><span>5 · Transfer</span></label>
+    </fieldset>
+    <div class="grid">
+      <article aria-labelledby="question">
+        <h2 id="question"></h2>
+        <p id="setup"></p>
+        <p class="rule" id="contrast"></p>
+        <p class="minor">Edit the first decision on Day A. The constant forecast changes all four keys. Studies 1, 2, 3 and 5 use invented calibrated probabilities. Study 4 uses raw probabilities.</p>
+        <div id="seedControl" hidden>
+          <label for="seed">Inspect a seed pair</label>
+          <select id="seed"><option>17</option><option>41</option><option>83</option></select>
+        </div>
+        <label class="slider" for="left"><span id="leftName"></span><output id="leftValue"></output></label>
+        <input id="left" type="range" min="0" max="100" value="40">
+        <label class="slider" for="right"><span id="rightName"></span><output id="rightValue"></output></label>
+        <input id="right" type="range" min="0" max="100" value="70">
+        <label id="delayControl" class="check" hidden><input type="checkbox" id="missing">Delayed prefix unavailable for this key</label>
+        <p id="compact" class="compact" aria-hidden="true"></p>
+        <div class="controls"><button type="button" id="restore">Restore example</button></div>
+        <p class="guide" id="limit"></p>
+      </article>
+      <section aria-labelledby="score">
+        <h2 id="score">Fictional paired Brier scores</h2>
+        <div class="total" role="status" aria-atomic="true">
+          <output id="gain"></output><p id="interpret"></p>
+        </div>
+        <p id="effects"></p>
+        <table>
+          <caption>Loss by day on common keys</caption>
+          <thead><tr><th scope="col">Date</th><th scope="col">Keys used</th><th scope="col">Left loss</th><th scope="col">Right loss</th></tr></thead>
+          <tbody id="daily"></tbody>
+        </table>
+        <p class="minor" id="audit"></p>
+        <details>
+          <summary>Inspect all invented inputs</summary>
+          <div id="rows"></div>
+        </details>
+        <details>
+          <summary>Why average by date?</summary>
+          <p>Each squared error is (probability − label)². The score is the mean of those errors. Smaller is better. Subtract right loss from left on shared keys inside each date. Give Day A and Day B half the weight each, even when one has more keys.</p>
+          <p id="seedNote"></p>
+        </details>
+      </section>
+    </div>
+    <section>
+      <h2>What would count as evidence?</h2>
+      <p>Study 1 has a planned 95% paired date-block interval and a 0.002 Brier practical margin. Studies 2–5 form a separate family of four with 98.75% intervals each. Delay is the one comparison where a positive number means harm.</p>
+      <p>Two invented dates are enough for a scoring example. The proposed evaluation requires at least 54 usable dates out of 60 fixed slots and 1,080 paired observations out of 1,200 per usable date. Exchange continuity remains provisional during scheduled hours.</p>
+    </section>
+  </main>
+  <footer>Offline synthetic exercise · QueueLab Warsaw · All values are invented. The examples illustrate measurement and scoring only.</footer>
+</body>
+</html>
